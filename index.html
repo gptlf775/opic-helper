@@ -89,6 +89,8 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe
 .var[open] summary::after{content:"접기"}
 .vq{display:block;width:100%;padding:10px 14px;margin-bottom:8px;border-radius:10px;background:var(--wash)}
 .vq .en{font-size:17px;font-weight:500;line-height:1.45;word-break:normal}
+.vq .en,.vq .st{display:block}
+.vq .st{font-size:14px;font-weight:700;color:var(--pen);margin-top:10px}
 .full{display:block;min-height:48px;padding:10px 14px;margin-top:8px;border-radius:10px;background:var(--wash);color:var(--pen);font-size:16px;font-weight:600;line-height:1.5}
 .full small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
 /* 재생 막대 */
@@ -134,7 +136,7 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe
 <div class="toast" id="toast" role="alert" hidden></div>
 <!-- 화면이 꺼져도 이어지도록 일반 audio 요소만 쓴다(Web Audio로 연결하지 않음) -->
 <audio id="au" preload="metadata" playsinline></audio>
-<script src="data.js?v=7"></script>
+<script src="data.js?v=8"></script>
 <script>
 
 const D = window.OPIC, $ = id => document.getElementById(id), A = $('au');
@@ -289,7 +291,7 @@ function openTopic(ti, keep, play0) {
   $('script').className = 'v-' + st.view;
   $('script').innerHTML = `<button class="back" data-act="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg>목록</button><h2>${esc(t.name)}</h2>
   <div class="seg">${VIEWS.map(v => `<button data-v="${v[0]}" aria-pressed="${st.view === v[0]}">${v[1]}</button>`).join('')}</div><p class="hint" id="hint"></p>` +
-    IT.map((it, k) => it.ti !== ti ? '' : `<section class="item" id="i${k}"><div class="qh"><button class="q" data-k="${k}q"><span class="t">${esc(it.title)}</span><span class="ty">시험 ${TY[it.ty][0]} 유형: ${it.ty}<br>먼저 생각하기: ${TY[it.ty][1]}</span><span class="en">${esc(it.q[0])}</span><span class="ko">${esc(it.q[1])}</span></button><button class="rep" data-r="${k}" aria-label="이 질문만 반복" aria-pressed="false">${LOOP}</button></div>` + (VAR[k] ? `<details class="var"><summary>다르게 물으면 (${VAR[k].length}개)</summary>${VAR[k].map(v => `<button class="vq" data-go="${v}" aria-label="이 질문 듣기"><span class="en">${esc(IT[v].q[0])}</span><span class="ko">${esc(IT[v].q[1])}</span></button>`).join('')}</details>` : '') +
+    IT.map((it, k) => it.ti !== ti ? '' : `<section class="item" id="i${k}"><div class="qh"><button class="q" data-k="${k}q"><span class="t">${esc(it.title)}</span><span class="ty">시험 ${TY[it.ty][0]} 유형: ${it.ty}<br>먼저 생각하기: ${TY[it.ty][1]}</span><span class="en">${esc(it.q[0])}</span><span class="ko">${esc(it.q[1])}</span></button><button class="rep" data-r="${k}" aria-label="이 질문만 반복" aria-pressed="false">${LOOP}</button></div>` + (VAR[k] ? `<details class="var"><summary>다르게 물으면 (${VAR[k].length}개)</summary>${VAR[k].map(v => `<button class="vq" data-go="${v}" aria-label="이 질문 듣기"><span class="en">${esc(IT[v].q[0])}</span><span class="ko">${esc(IT[v].q[1])}</span>${IT[v].nb ? `<span class="st">이렇게 시작하기</span>` + IT[v].a.slice(0, IT[v].nb).map(a => `<span class="en">${esc(a[0])}</span><span class="ko">${esc(a[1])}</span>`).join('') : ''}</button>`).join('')}</details>` : '') +
       it.a.map((a, j) => `<button class="s" data-k="${k}a${j}"><span class="en">${esc(a[0])}</span><span class="ko${a[2] ? ' add' : ''}">${esc(a[1])}</span></button>`).join('') + (it.ref ? `<button class="full" data-go="${it.org}">이어지는 답변 전체 보기<small>${esc(D.topics[IT[it.org].ti].name)}: ${esc(IT[it.org].title)}</small></button>` : '') + '</section>').join('');
   hint(); $('home').hidden = true; $('script').hidden = false;
   if (!keep) { window.scrollTo(0, 0); if (!(started && !A.paused && cur >= 0 && IT[cur].ti === ti)) { cur = -1; st.src = ti; const k = IT.findIndex(x => x.ti === ti); if (st.rep !== 'all') st.rep = 'all'; go(k, '', play0); } }   // 목록에서 누르면 바로 재생
